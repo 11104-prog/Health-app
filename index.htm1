@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <div class="max-w-3xl mx-auto py-10 px-4">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-blue-600 mb-2">ระบบวิเคราะห์อาการเบื้องต้น</h1>
+            <p class="text-gray-600">กรุณาระบุอาการของคุณและแนบรูปภาพ (ถ้ามี)</p>
+        </header>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm mb-6">
+            <label class="block text-lg font-semibold mb-2">1. อธิบายอาการของคุณ</label>
+            <textarea id="symptomInput" class="w-full p-4 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none transition" rows="4" placeholder="เช่น ปวดหัวจี๊ดๆ มา 2 วัน มีไข้ต่ำๆ..."></textarea>
+            
+            <div class="mt-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">2. อัปโหลดรูปภาพลักษณะอาการ/บาดแผล (เพิ่มเติม)</label>
+                <input type="file" id="imageUpload" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                <div id="previewContainer" class="mt-3 hidden">
+                    <img id="imagePreview" src="#" alt="Preview" class="max-h-48 rounded-lg border">
+                </div>
+            </div>
+
+            <button onclick="analyzeSymptoms()" class="w-full mt-6 bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition shadow-lg">วิเคราะห์อาการ</button>
+        </div>
+
+        <div id="resultSection" class="hidden space-y-4">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-yellow-400">
+                <h3 class="font-bold text-gray-800 text-xl mb-3">ผลการวิเคราะห์โรค (Disease Prediction)</h3>
+                <div id="diseaseList" class="space-y-2">
+                    </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-400">
+                <h3 class="font-bold text-gray-800 text-xl mb-3">สาเหตุและวิธีดูแลตัวเอง (Root Cause & First Aid)</h3>
+                <p id="firstAidText" class="text-gray-700 leading-relaxed"></p>
+            </div>
+
+            <div class="bg-blue-50 p-6 rounded-2xl shadow-sm border-l-4 border-blue-600">
+                <h3 class="font-bold text-blue-800 text-xl mb-1">แผนกที่ควรไปพบแพทย์</h3>
+                <p id="deptRecommender" class="text-blue-900 font-semibold text-lg"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Preview Image
+        document.getElementById('imageUpload').onchange = evt => {
+            const [file] = evt.target.files;
+            if (file) {
+                document.getElementById('previewContainer').classList.remove('hidden');
+                document.getElementById('imagePreview').src = URL.createObjectURL(file);
+            }
+        }
+
+        function analyzeSymptoms() {
+            const input = document.getElementById('symptomInput').value;
+            if(!input) { alert("กรุณากรอกอาการของคุณ"); return; }
+
+            // จำลองการโหลดข้อมูล
+            document.getElementById('resultSection').classList.remove('hidden');
+
+            // จำลอง Logic การวิเคราะห์ (ในระบบจริงจะใช้ AI/API)
+            const diseaseList = document.getElementById('diseaseList');
+            diseaseList.innerHTML = `
+                <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                    <span>โรคไข้หวัดใหญ่ (Influenza)</span>
+                    <span class="font-bold text-blue-600">85%</span>
+                </div>
+                <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                    <span>โรคภูมิแพ้อากาศ</span>
+                    <span class="font-bold text-gray-500">12%</span>
+                </div>
+            `;
+
+            document.getElementById('firstAidText').innerText = "สาเหตุอาจเกิดจากการได้รับเชื้อไวรัสในระบบทางเดินหายใจ ควรพักผ่อนให้เพียงพอ ดื่มน้ำสะอาด และทานยาลดไข้หากมีไข้สูง หากอาการไม่ดีขึ้นภายใน 2 วันควรพบแพทย์";
+            
+            document.getElementById('deptRecommender').innerText = "📍 อายุรกรรม (Internal Medicine)";
+        }
+    </script>
+</body>
+</html>
